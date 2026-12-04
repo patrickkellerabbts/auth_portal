@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Erzeugt .next/standalone für ein kleines Docker-Image
+  output: "standalone",
 };
 
 export default nextConfig;

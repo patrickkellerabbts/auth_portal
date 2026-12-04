@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server"
 
+// Läuft auf dem Server: im Docker-Netz direkt zum Backend, sonst über die öffentliche Adresse
+const apiUrl = process.env.API_INTERNAL_URL ?? process.env.NEXT_PUBLIC_API_URL
+
 export async function POST(req: Request) {
   try {
     const body = await req.json()
 
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users/login`, {
+    const res = await fetch(`${apiUrl}/users/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -34,7 +37,8 @@ export async function POST(req: Request) {
       sameSite: "lax",
       secure: false,
       path: "/",
-      maxAge: 60 * 60 * 24 * 7
+      // Gleich lang gültig wie der Token selbst (JWT_EXPIRATION_MILLIS im Backend)
+      maxAge: 60 * 60 * 24
     })
 
     return response
